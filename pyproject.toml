@@ -1,7 +1,7 @@
 [project]
-name = "dasdasd"
+name = "text-encoding-converter"
 version = "0.1.0"
-description = ""
+description = "Text file encoding detection and conversion toolkit with auto-detection and batch processing support"
 authors = [
     {name = "shaun",email = "beingswu@gmail.com"}
 ]
@@ -13,7 +13,7 @@ dependencies = [
 
 [tool.poetry]
 package-mode = false
-packages = [{include = "dasdasd", from = "src"}]
+packages = [{include = "text_encoding_converter", from = "src"}]
 
 
 [build-system]

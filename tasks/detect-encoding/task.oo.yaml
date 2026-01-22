@@ -6,22 +6,28 @@ inputs_def:
       ui:options:
         filters:
           - name: Text Files
-            extensions: [txt, log, csv, json, xml, md]
+            extensions:
+              - txt
+              - log
+              - csv
+              - json
+              - xml
+              - md
           - name: All Files
-            extensions: ["*"]
-    description: "File or folder path to detect encoding"
+            extensions:
+              - "*"
+    description: File or folder path to detect encoding
     nullable: false
 
   - handle: recursive
     json_schema:
       type: boolean
-    description: "Recursively scan folders for text files"
+    description: Recursively scan folders for text files
     value: true
     nullable: true
 
 outputs_def:
   - handle: results
-    description: "Detection results (list of {file, encoding, confidence})"
     json_schema:
       type: array
       items:
@@ -33,11 +39,12 @@ outputs_def:
             type: string
           confidence:
             type: number
+    description: Detection results (list of {file, encoding, confidence})
 
   - handle: summary
-    description: "Summary text of detection results"
     json_schema:
       type: string
+    description: Summary text of detection results
 
 executor:
   name: python

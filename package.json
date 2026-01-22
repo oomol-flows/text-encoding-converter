@@ -1,3 +1,6 @@
 {
+  "name": "text-encoding-converter",
+  "version": "0.1.0",
+  "description": "Text file encoding detection and conversion toolkit",
   "private": true
 }

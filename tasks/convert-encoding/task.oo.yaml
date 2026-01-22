@@ -1,41 +1,46 @@
 inputs_def:
   - handle: input_path
+    description: File or folder path to convert
     json_schema:
       type: string
       ui:widget: file
       ui:options:
         filters:
           - name: Text Files
-            extensions: [txt, log, csv, json, xml, md]
+            extensions:
+              - txt
+              - log
+              - csv
+              - json
+              - xml
+              - md
           - name: All Files
-            extensions: ["*"]
-    description: "File or folder path to convert"
+            extensions:
+              - "*"
     nullable: false
 
   - handle: source_encoding
+    description: Source encoding (leave empty for auto-detection)
     json_schema:
       type: string
-    description: "Source encoding (leave empty for auto-detection)"
-    value: ""
+    value:
     nullable: true
 
   - handle: target_encoding
+    description: Target encoding format
     json_schema:
       type: string
-      ui:widget: select
-      ui:options:
-        options:
-          - UTF-8
-          - GBK
-          - GB2312
-          - GB18030
-          - BIG5
-          - Shift-JIS
-          - EUC-JP
-          - EUC-KR
-          - ISO-8859-1
-          - Windows-1252
-    description: "Target encoding format"
+      enum:
+        - UTF-8
+        - GBK
+        - GB2312
+        - GB18030
+        - BIG5
+        - Shift-JIS
+        - EUC-JP
+        - EUC-KR
+        - ISO-8859-1
+        - Windows-1252
     value: UTF-8
     nullable: false
 
@@ -43,70 +48,68 @@ inputs_def:
     collapsed: true
 
   - handle: recursive
+    description: Recursively scan folders for text files
     json_schema:
       type: boolean
-    description: "Recursively scan folders for text files"
     value: true
     nullable: true
 
   - handle: error_handling
+    description: Error handling strategy (replace=use ?, strict=raise error, ignore=skip)
     json_schema:
       type: string
-      ui:widget: select
-      ui:options:
-        options:
-          - replace
-          - strict
-          - ignore
-    description: "Error handling strategy (replace=use ?, strict=raise error, ignore=skip)"
-    value: replace
+      enum:
+        - replace
+        - strict
+        - ignore
+    value:
     nullable: true
 
   - handle: output_dir
+    description: Output directory (leave empty to overwrite original files)
     json_schema:
       type: string
       ui:widget: dir
-    description: "Output directory (leave empty to overwrite original files)"
-    value: ""
+    value:
     nullable: true
 
   - handle: suffix
+    description: Suffix for converted files (e.g., '_utf8'), empty to overwrite
     json_schema:
       type: string
-    description: "Suffix for converted files (e.g., '_utf8'), empty to overwrite"
-    value: ""
+    value:
     nullable: true
 
 outputs_def:
   - handle: output_paths
-    description: "List of converted file paths"
     json_schema:
       type: array
       items:
         type: string
+    description: List of converted file paths
 
   - handle: summary
-    description: "Conversion summary report"
     json_schema:
       type: string
+    description: Conversion summary report
 
   - group: Statistics
     collapsed: true
 
   - handle: total_files
-    description: "Total number of files processed"
     json_schema:
       type: number
+    description: Total number of files processed
 
   - handle: success_count
-    description: "Number of successfully converted files"
     json_schema:
       type: number
+    description: Number of successfully converted files
 
   - handle: error_count
-    description: "Number of failed conversions"
     json_schema:
       type: number
+    description: Number of failed conversions
 
 executor:
   name: python
@@ -115,5 +118,6 @@ executor:
     spawn: false
 
 title: "Convert Text Encoding"
-icon: ":carbon:transform:"
-description: "Convert text file encoding format with auto-detection and batch processing support"
+icon: ":carbon:ibm-secure-infrastructure-on-vpc-for-regulated-industries:"
+description: "Convert text file encoding format with auto-detection and batch
+  processing support"

@@ -1,0 +1,31 @@
+title: "Test Encoding Blocks"
+description: "Test detect-encoding and convert-encoding blocks"
+
+nodes:
+  # Test 1: Detect encoding of the test folder
+  - node_id: detect#1
+    task: self::detect-encoding
+    inputs_from:
+      - handle: input_path
+        value: /oomol-driver/oomol-storage/test-encoding-data
+      - handle: recursive
+        value: true
+
+  # Test 2: Convert GBK file to UTF-8
+  - node_id: convert#1
+    task: self::convert-encoding
+    inputs_from:
+      - handle: input_path
+        value: /oomol-driver/oomol-storage/test-encoding-data/test_gbk.txt
+      - handle: source_encoding
+        value: null
+      - handle: target_encoding
+        value: UTF-8
+      - handle: recursive
+        value: null
+      - handle: error_handling
+        value: null
+      - handle: output_dir
+        value: /oomol-driver/oomol-storage/test-encoding-output
+      - handle: suffix
+        value: _converted

@@ -4,7 +4,7 @@ class Inputs(typing.TypedDict):
     input_path: str
     recursive: bool | None
 class Outputs(typing.TypedDict):
-    results: typing.NotRequired[typing.Any]
+    results: typing.NotRequired[list[dict]]
     summary: typing.NotRequired[str]
 #endregion
 

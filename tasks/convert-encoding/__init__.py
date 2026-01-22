@@ -3,13 +3,13 @@ import typing
 class Inputs(typing.TypedDict):
     input_path: str
     source_encoding: str | None
-    target_encoding: str
+    target_encoding: typing.Literal["UTF-8", "GBK", "GB2312", "GB18030", "BIG5", "Shift-JIS", "EUC-JP", "EUC-KR", "ISO-8859-1", "Windows-1252"]
     recursive: bool | None
-    error_handling: str | None
+    error_handling: typing.Literal["replace", "strict", "ignore"] | None
     output_dir: str | None
     suffix: str | None
 class Outputs(typing.TypedDict):
-    output_paths: typing.NotRequired[typing.Any]
+    output_paths: typing.NotRequired[list[str]]
     summary: typing.NotRequired[str]
     total_files: typing.NotRequired[float]
     success_count: typing.NotRequired[float]
