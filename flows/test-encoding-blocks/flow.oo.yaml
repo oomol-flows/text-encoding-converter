@@ -1,5 +1,5 @@
-title: "Test Encoding Blocks"
-description: "Test detect-encoding and convert-encoding blocks"
+title: "%test-encoding-blocks%"
+description: "%test-detect-encoding-and-convert-encoding-blocks%"
 
 nodes:
   # Test 1: Detect encoding of the test folder

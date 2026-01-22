@@ -1,5 +1,6 @@
 inputs_def:
   - handle: input_path
+    description: "%file-or-folder-path-to-detect-encoding%"
     json_schema:
       type: string
       ui:widget: file
@@ -16,18 +17,18 @@ inputs_def:
           - name: All Files
             extensions:
               - "*"
-    description: File or folder path to detect encoding
     nullable: false
 
   - handle: recursive
+    description: "%recursively-scan-folders-for-text-files2%"
     json_schema:
       type: boolean
-    description: Recursively scan folders for text files
     value: true
     nullable: true
 
 outputs_def:
   - handle: results
+    description: "%detection-results-list-of-file-encoding-confidence%"
     json_schema:
       type: array
       items:
@@ -39,12 +40,11 @@ outputs_def:
             type: string
           confidence:
             type: number
-    description: Detection results (list of {file, encoding, confidence})
 
   - handle: summary
+    description: "%summary-text-of-detection-results%"
     json_schema:
       type: string
-    description: Summary text of detection results
 
 executor:
   name: python
@@ -52,6 +52,6 @@ executor:
     entry: __init__.py
     spawn: false
 
-title: "Detect Text Encoding"
+title: "%detect-text-encoding%"
 icon: ":carbon:search-locate:"
-description: "Automatically detect the encoding format of text files (UTF-8, GBK, GB2312, etc.)"
+description: "%automatically-detect-the-encoding-format-of-text-files-utf-8-gbk%"

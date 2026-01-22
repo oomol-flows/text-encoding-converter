@@ -1,6 +1,6 @@
 inputs_def:
   - handle: input_path
-    description: File or folder path to convert
+    description: "%file-or-folder-path-to-convert%"
     json_schema:
       type: string
       ui:widget: file
@@ -20,14 +20,14 @@ inputs_def:
     nullable: false
 
   - handle: source_encoding
-    description: Source encoding (leave empty for auto-detection)
+    description: "%source-encoding-leave-empty-for-auto-detection%"
     json_schema:
       type: string
     value:
     nullable: true
 
   - handle: target_encoding
-    description: Target encoding format
+    description: "%target-encoding-format%"
     json_schema:
       type: string
       enum:
@@ -48,14 +48,14 @@ inputs_def:
     collapsed: true
 
   - handle: recursive
-    description: Recursively scan folders for text files
+    description: "%recursively-scan-folders-for-text-files%"
     json_schema:
       type: boolean
     value: true
     nullable: true
 
   - handle: error_handling
-    description: Error handling strategy (replace=use ?, strict=raise error, ignore=skip)
+    description: "%error-handling-strategy-replace-use-strict-raise-error-ignore-sk%"
     json_schema:
       type: string
       enum:
@@ -66,7 +66,7 @@ inputs_def:
     nullable: true
 
   - handle: output_dir
-    description: Output directory (leave empty to overwrite original files)
+    description: "%output-directory-leave-empty-to-overwrite-original-files%"
     json_schema:
       type: string
       ui:widget: dir
@@ -74,7 +74,7 @@ inputs_def:
     nullable: true
 
   - handle: suffix
-    description: Suffix for converted files (e.g., '_utf8'), empty to overwrite
+    description: "%suffix-for-converted-files-e-g-_utf8-empty-to-overwrite%"
     json_schema:
       type: string
     value:
@@ -82,34 +82,34 @@ inputs_def:
 
 outputs_def:
   - handle: output_paths
+    description: "%list-of-converted-file-paths%"
     json_schema:
       type: array
       items:
         type: string
-    description: List of converted file paths
 
   - handle: summary
+    description: "%conversion-summary-report%"
     json_schema:
       type: string
-    description: Conversion summary report
 
   - group: Statistics
     collapsed: true
 
   - handle: total_files
+    description: "%total-number-of-files-processed%"
     json_schema:
       type: number
-    description: Total number of files processed
 
   - handle: success_count
+    description: "%number-of-successfully-converted-files%"
     json_schema:
       type: number
-    description: Number of successfully converted files
 
   - handle: error_count
+    description: "%number-of-failed-conversions%"
     json_schema:
       type: number
-    description: Number of failed conversions
 
 executor:
   name: python
@@ -117,7 +117,6 @@ executor:
     entry: __init__.py
     spawn: false
 
-title: "Convert Text Encoding"
+title: "%convert-text-encoding%"
 icon: ":carbon:ibm-secure-infrastructure-on-vpc-for-regulated-industries:"
-description: "Convert text file encoding format with auto-detection and batch
-  processing support"
+description: "%convert-text-file-encoding-format-with-auto-detection-and-batch%"

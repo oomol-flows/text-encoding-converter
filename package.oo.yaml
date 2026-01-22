@@ -1,3 +1,6 @@
+name: text-encoding-converter
+displayName: "%display-name%"
+description: "%description%"
 version: 0.0.1
 scripts:
   # Script executed when the container is first loaded
@@ -6,3 +9,5 @@ scripts:
     npm install
     poetry install --no-root
 icon: ./icon.png
+repository: https://github.com/oomol-flows/text-encoding-converter.git
+releaseNotes: init
