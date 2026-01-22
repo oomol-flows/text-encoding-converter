@@ -1,0 +1,11 @@
+title: "Test Detect Encoding Only"
+description: "Simple test for detect-encoding task"
+
+nodes:
+  - node_id: detect#1
+    task: self::detect-encoding
+    inputs_from:
+      - handle: input_path
+        value: "/oomol-driver/oomol-storage/test-files"
+      - handle: recursive
+        value: true

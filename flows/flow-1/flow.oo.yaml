@@ -1,0 +1,21 @@
+title: "Test Batch Convert Encoding"
+description: "Test batch encoding conversion with folder input"
+
+nodes:
+  - node_id: convert#1
+    task: self::convert-encoding
+    inputs_from:
+      - handle: input_path
+        value: "/oomol-driver/oomol-storage/test-files"
+      - handle: source_encoding
+        value: null
+      - handle: target_encoding
+        value: "UTF-8"
+      - handle: recursive
+        value: true
+      - handle: error_handling
+        value: "replace"
+      - handle: output_dir
+        value: "/oomol-driver/oomol-storage/test-output-batch"
+      - handle: suffix
+        value: ""
